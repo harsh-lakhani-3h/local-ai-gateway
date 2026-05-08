@@ -1,0 +1,55 @@
+services:
+
+  mysql:
+    build: ./database
+    volumes:
+      - mysql-data:/var/lib/mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=harsh
+      - MYSQL_DATABASE=llm_plateform_db
+    networks:
+      - apnet
+
+
+
+  node:
+    build: 
+      context: .
+      dockerfile: ./server/Dockerfile
+    depends_on:
+      - mysql
+    ports:
+      - "5000:5000"
+    networks:
+      - apnet
+    environment:
+      - DB_HOST=mysql
+      - DB_USER=root
+      - DB_PASSWORD=harsh
+      - DB_NAME=llm_plateform_db
+      - EMBEDDINGS_API_URL=http://embed:8001
+    
+
+  embed:
+    build: 
+      context: .
+      dockerfile: ./python_server/Dockerfile
+    restart: always
+    depends_on:
+      node:
+        condition: service_started
+    networks:
+      - apnet
+    volumes:
+      - chroma-data:/app/chroma_db
+    environment:
+      - CHROMA_PATH=/app/chroma_db
+      - NODE_API_BASE_URL=http://node:5000
+
+networks:
+  apnet:
+volumes:
+  mysql-data:
+  chroma-data:
+
+

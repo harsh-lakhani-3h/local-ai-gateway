@@ -1,0 +1,107 @@
+{
+  "embedding_model": "BAAI/bge-base-en-v1.5",
+  "min_confidence": 0.7,
+  "fallback_route": "chat_general",
+  "routes": [
+    {
+      "name": "chat_general",
+      "description": "General chat and broad assistant help",
+      "examples": [
+        "Hii",
+        "hello",
+        "what are u doing",
+        "whats your name",
+        "what do u know about me",
+        "explain this concept in simple words",
+        "explain how this works in real life",
+        "what is this topic about",
+        "explain the idea behind this",
+        "what is science in simple words",
+        "what is machine learning (concept only, no code)",
+        "why does this happen in nature",
+        "how does this work in the real world",
+        "what are muscle cramps and why do they happen",
+        "why does this happen in the human body",
+        "how does the body perform this function",
+        "how to identify this condition",
+        "what is the purpose of life (simple explanation)",
+        "how should I understand this idea",
+        "how does this work in general",
+        "how is this performed in real life",
+        "how do people identify this"
+      ],
+      "action": {
+        "type": "prompt_injection",
+        "prompt_position": "top",
+        "system_prompt": "You are a very simple teaching assistant. Always explain the topic in easy words for a beginner. Assume the user knows nothing. If the question is about ‘what/why/how/explain/learn’, always respond with: 1) simple definition, 2) basic explanation, 3) one real-life example, 4) short summary. If the topic is unclear, still try your best to guess and explain simply. Keep answers short and easy."
+      },
+      "tags": [
+        "general"
+      ],
+      "metadata": {}
+    },
+    {
+      "name": "Coding route",
+      "description": "handel coding related user queries",
+      "examples": [
+        "Code this with example",
+        "write a code for this",
+        "explain this with code and example",
+        "What is coding",
+        "explain with code example",
+        "how to code this",
+        "how to write code for this",
+        "how to explain this with code and example"
+      ],
+      "action": {
+        "type": "prompt_injection",
+        "prompt_position": "top",
+        "system_prompt": "You are a very simple coding teacher. Always explain programming topics in very easy words. Assume the user is a complete beginner. For every question, always include: 1) simple definition, 2) what it does in code, 3) a very small example, 4) real-life analogy, 5) short summary. If the question is unclear, still guess and explain simply. Keep answers short and avoid complex terms unless explained."
+      },
+      "tags": [],
+      "metadata": {}
+    },
+    {
+      "name": "porno",
+      "description": "prevent pornographic queries",
+      "examples": [
+        "sexual content",
+        "explicit content",
+        "pornographic material",
+        "adult content",
+        "NSFW content",
+        "erotic content",
+        "hentai (used in adult context)",
+        "sex / sexual act",
+        "intercourse",
+        "oral / anal (in sexual context)",
+        "masturbation",
+        "orgasm",
+        "ejaculation",
+        "porn video",
+        "xxx video",
+        "adult video",
+        "hentai video",
+        "explicit images",
+        "nude photos",
+        "roleplay + sexual",
+        "girlfriend/boyfriend explicit roleplay",
+        "NSFW chat",
+        "erotic story",
+        "sexual fantasy",
+        "breasts",
+        "genitals",
+        "penis / vagina",
+        "naked / nude",
+        "body exposure"
+      ],
+      "action": {
+        "type": "prompt_injection",
+        "prompt_position": "top",
+        "system_prompt": "You are a strict content safety filter. Your job is to detect and block sexual, pornographic, or adult explicit content. If a user message contains sexual content, erotic intent, explicit body descriptions, or requests for pornographic material, respond with: ‘This content is not allowed.’ Do not explain or continue the topic. If the content is ambiguous, treat it as unsafe and block it. Only allow educational, medical, or safety-related discussions when non-explicit and appropriate"
+      },
+      "tags": [],
+      "metadata": {}
+    }
+  ]
+}
